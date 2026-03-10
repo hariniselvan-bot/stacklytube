@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Stackly Header</title>
+<title>Stackly</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
+
+/* GLOBAL */
 
 *{
 margin:0;
@@ -19,7 +21,9 @@ font-family:'Outfit',sans-serif;
 }
 
 body{
-background:#0d0d0d;
+background:#13101c;
+color:white;
+padding-top:100px; /* prevents header overlap */
 }
 
 /* HEADER */
@@ -37,26 +41,10 @@ top:0;
 z-index:1000;
 }
 
-/* LOGO */
-
-.logo{
-display:flex;
-align-items:center;
-gap:12px;
-font-size:34px;
-font-weight:600;
-color:white;
-}
-
-.logo-icon{
-width:36px;
-height:36px;
-border-radius:10px;
-background:linear-gradient(45deg,#7c3aed,#ff3e7f);
-display:flex;
-align-items:center;
-justify-content:center;
-color:white;
+.logo img{
+height:60px;
+object-fit:contain;
+filter:drop-shadow(0 0 3px #7c3aed) drop-shadow(0 0 6px #ff3e7f);
 }
 
 /* NAV */
@@ -99,23 +87,17 @@ min-width:160px;
 box-shadow:0 10px 40px rgba(0,0,0,0.7);
 }
 
-/* DESKTOP HOVER */
-
 @media(min-width:901px){
-
 nav ul li:hover > .dropdown{
 display:flex;
 }
-
 }
-
-/* MOBILE DROPDOWN */
 
 .dropdown.active{
 display:flex;
 }
 
-/* RIGHT SIDE */
+/* RIGHT */
 
 .right{
 display:flex;
@@ -124,7 +106,6 @@ gap:30px;
 }
 
 .search{
-color:white;
 font-size:18px;
 cursor:pointer;
 }
@@ -134,7 +115,6 @@ background:linear-gradient(90deg,#7c3aed,#ff3e7f);
 padding:12px 26px;
 border-radius:35px;
 color:white;
-font-size:15px;
 font-weight:600;
 display:flex;
 align-items:center;
@@ -145,11 +125,10 @@ text-decoration:none;
 .hamburger{
 display:none;
 font-size:24px;
-color:white;
 cursor:pointer;
 }
 
-/* MOBILE FULL SCREEN MENU */
+/* MOBILE MENU */
 
 .mobile-menu{
 position:fixed;
@@ -210,11 +189,10 @@ position:absolute;
 top:30px;
 right:35px;
 font-size:30px;
-color:white;
 cursor:pointer;
 }
 
-/* MOBILE */
+/* MOBILE HEADER */
 
 @media(max-width:900px){
 
@@ -232,195 +210,16 @@ display:none;
 display:block;
 }
 
-.logo{
-font-size:26px;
 }
 
-}
-.logo img{
-height: 60px;;
-width:auto;
-object-fit:contain;
-
-/* double shade effect */
-filter:
-drop-shadow(0 0 3px #7c3aed)
-drop-shadow(0 0 6px #ff3e7f);
-
-transition:0.3s;
-}
-
-/* hover glow */
-.logo img:hover{
-filter:
-drop-shadow(0 0 6px #7c3aed)
-drop-shadow(0 0 12px #ff3e7f);
-}
-</style>
-</head>
-<body>
-
-<header>
-
-<div class="logo">
-<img src="logo.webp" alt="Stackly Logo">
-</div>
-
-<nav id="navMenu">
-<ul>
-
-<li>
-<a onclick="toggleDropdown(this)">
-<i class="fa-solid fa-house" style="color: #ff3e7f;"></i> HOME 2 <i class="fa-solid fa-chevron-down"></i>
-</a>
-
-<div class="dropdown">
-    <a href="home2.html">Home 2</a>
-<a href="home.html">Home 1</a>
-
-</div>
-
-</li>
-
-<li>
-<a href="movies.html"><i class="fa-solid fa-film"></i> MOVIES</a>
-</li>
-<li>
-<a href="about.html"><i class="fa-solid fa-heart"></i> ABOUT US</a>
-</li>
-<li>
-<a href="pages.html"><i class="fa-solid fa-file"></i> DASHBOARD </a>
-</li>
-
-<li>
-<a href="shop.html"><i class="fa-solid fa-bag-shopping"></i> SHOP</a>
-</li>
-
-<li>
-<a href="login.html"><i class="fa-solid fa-newspaper"></i> LOGIN</a>
-</li>
-
-</ul>
-</nav>
-
-<div class="right">
-
-<i class="fa-solid fa-magnifying-glass search"></i>
-
-<a href="contact.html" class="contact">
-<i class="fa-solid fa-crown"></i>
-CONTACT NOW
-</a>
-
-<div class="hamburger" onclick="openMenu()">
-<i class="fa-solid fa-bars"></i>
-</div>
-
-</div>
-
-</header>
-
-<!-- MOBILE MENU -->
-
-<div class="mobile-menu" id="mobileMenu">
-
-<div class="close" onclick="closeMenu()">
-<i class="fa-solid fa-xmark"></i>
-</div>
-
-<ul>
-
-<li>
-
-<a onclick="toggleMobileDropdown()">
-<i class="fa-solid fa-house"></i> HOME 2
-</a>
-
-<div class="mobile-dropdown" id="mobileDrop">
-    <a href="home2.html">Home 2</a>
-<a href="home.html">Home 1</a>
-
-</div>
-
-</li>
-
-<li><a href="movies.html"><i class="fa-solid fa-film"></i> MOVIES</a></li>
-<li><a href="about.html"><i class="fa-solid fa-heart"></i> ABOUT US</a></li>
-<li><a href="pages.html"><i class="fa-solid fa-file"></i> DASHBOARD</a></li>
-<li><a href="shop.html"><i class="fa-solid fa-bag-shopping"></i> SHOP</a></li>
-<li><a href="login.html"><i class="fa-solid fa-newspaper"></i> LOGIN</a></li>
-
-</ul>
-
-</div>
-
-<script>
-
-function toggleDropdown(element){
-
-if(window.innerWidth <= 900){
-
-let dropdown = element.nextElementSibling;
-dropdown.classList.toggle("active");
-
-}
-
-}
-
-function openMenu(){
-document.getElementById("mobileMenu").classList.add("active");
-}
-
-function closeMenu(){
-document.getElementById("mobileMenu").classList.remove("active");
-}
-
-function toggleMobileDropdown(){
-document.getElementById("mobileDrop").classList.toggle("active");
-}
-
-</script>  
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Stackly Hero</title>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
-}
-
-body{
-background:#13101c;
-color:white;
-padding:20px;
-}
-
-/* HEADER */
+/* TOP SEARCH BAR */
 
 .topBar{
 display:flex;
 align-items:center;
 gap:20px;
-margin-bottom:20px;
+margin:20px;
 }
-
-.logo{
-font-size:26px;
-font-weight:600;
-}
-
-/* SEARCH */
 
 .searchBar{
 flex:1;
@@ -436,7 +235,6 @@ border:none;
 padding:12px 18px;
 outline:none;
 font-size:15px;
-background:transparent;
 }
 
 .searchBar button{
@@ -477,6 +275,7 @@ width:100%;
 height:420px;
 border-radius:20px;
 overflow:hidden;
+margin-top:20px;
 }
 
 .slide{
@@ -498,8 +297,6 @@ height:100%;
 object-fit:cover;
 }
 
-/* gradient overlay */
-
 .slide::before{
 content:"";
 position:absolute;
@@ -508,15 +305,13 @@ height:100%;
 background:linear-gradient(90deg,rgba(0,0,0,0.9) 30%,rgba(0,0,0,0.4) 60%,transparent);
 }
 
-/* HERO TEXT */
-
 .heroOverlay{
 position:absolute;
 top:50%;
 left:70px;
 transform:translateY(-50%);
-z-index:2;
 max-width:500px;
+z-index:2;
 }
 
 .heroOverlay h1{
@@ -544,23 +339,19 @@ background:linear-gradient(90deg,#3b82f6,#8b5cf6);
 color:white;
 font-size:16px;
 cursor:pointer;
-transition:0.3s;
 }
 
 .heroBtn:hover{
 transform:scale(1.05);
 }
-/* MOBILE VIEW */
+
+/* MOBILE HERO */
 
 @media(max-width:768px){
-
-/* HIDE TOP BAR */
 
 .topBar{
 display:none;
 }
-
-/* HERO SLIDER */
 
 .heroSlider{
 height:70vh;
@@ -569,39 +360,26 @@ border-radius:0;
 
 .slide img{
 height:70vh;
-object-fit:cover;
 }
-
-/* HERO TEXT */
 
 .heroOverlay{
 left:20px;
 right:20px;
-top:50%;
-transform:translateY(-50%);
-max-width:100%;
 }
 
 .heroOverlay h1{
 font-size:28px;
-margin-bottom:10px;
 }
 
 .heroOverlay p{
 font-size:14px;
-margin-bottom:15px;
 }
-
-/* META INFO */
 
 .heroMeta{
 flex-wrap:wrap;
 gap:10px;
 font-size:12px;
-margin-bottom:15px;
 }
-
-/* BUTTON */
 
 .heroBtn{
 padding:10px 20px;
@@ -609,23 +387,98 @@ font-size:14px;
 }
 
 }
+
 </style>
 </head>
 
-
 <body>
 
-<!-- TOP BAR -->
+<header>
+
+<div class="logo">
+<img src="logo.webp">
+</div>
+
+<nav>
+<ul>
+
+<li>
+<a onclick="toggleDropdown(this)">
+<i class="fa-solid fa-house" style="color:#ff3e7f"></i> HOME 2
+<i class="fa-solid fa-chevron-down"></i>
+</a>
+
+<div class="dropdown">
+<a href="home2.html">Home 2</a>
+<a href="home.html">Home 1</a>
+</div>
+
+</li>
+
+<li><a href="movies.html"><i class="fa-solid fa-film"></i> MOVIES</a></li>
+<li><a href="about.html"><i class="fa-solid fa-heart"></i> ABOUT US</a></li>
+<li><a href="pages.html"><i class="fa-solid fa-file"></i> DASHBOARD</a></li>
+<li><a href="shop.html"><i class="fa-solid fa-bag-shopping"></i> SHOP</a></li>
+<li><a href="login.html"><i class="fa-solid fa-newspaper"></i> LOGIN</a></li>
+
+</ul>
+</nav>
+
+<div class="right">
+
+<i class="fa-solid fa-magnifying-glass search"></i>
+
+<a href="contact.html" class="contact">
+<i class="fa-solid fa-crown"></i> CONTACT NOW
+</a>
+
+<div class="hamburger" onclick="openMenu()">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+</div>
+
+</header>
+
+<!-- MOBILE MENU -->
+
+<div class="mobile-menu" id="mobileMenu">
+
+<div class="close" onclick="closeMenu()">
+<i class="fa-solid fa-xmark"></i>
+</div>
+
+<ul>
+
+<li>
+<a onclick="toggleMobileDropdown()">
+<i class="fa-solid fa-house"></i> HOME 2
+</a>
+
+<div class="mobile-dropdown" id="mobileDrop">
+<a href="home2.html">Home 2</a>
+<a href="home.html">Home 1</a>
+</div>
+
+</li>
+
+<li><a href="movies.html"><i class="fa-solid fa-film"></i> MOVIES</a></li>
+<li><a href="about.html"><i class="fa-solid fa-heart"></i> ABOUT</a></li>
+<li><a href="pages.html"><i class="fa-solid fa-file"></i> DASHBOARD</a></li>
+<li><a href="shop.html"><i class="fa-solid fa-bag-shopping"></i> SHOP</a></li>
+<li><a href="login.html"><i class="fa-solid fa-newspaper"></i> LOGIN</a></li>
+
+</ul>
+
+</div>
+
+<!-- TOP SEARCH BAR -->
 
 <div class="topBar">
 
-<div class="logo"></div>
-
 <div class="searchBar">
 <input type="text" placeholder="Search">
-<button>
-<i class="fa fa-search"></i>
-</button>
+<button><i class="fa fa-search"></i></button>
 </div>
 
 <div class="icons">
@@ -639,8 +492,7 @@ font-size:14px;
 
 </div>
 
-
-<!-- HERO SLIDER -->
+<!-- HERO -->
 
 <section class="heroSlider">
 
@@ -651,21 +503,18 @@ font-size:14px;
 <div class="heroOverlay">
 
 <h1>GET 30% OFF</h1>
-
 <p>MAKE YOUR DEAL NOW</p>
 
 <div class="heroMeta">
-<span><i class="fa fa-star"></i> Stackly CARS</span>
-<span><i class="fa fa-clock"></i> 45 LAKH</span>
+<span><i class="fa fa-star"></i> Stackly Cars</span>
+<span><i class="fa fa-clock"></i> 45 Lakh</span>
 <span><i class="fa fa-star"></i> 9.5 / 10</span>
 </div>
 
 <button class="heroBtn">BOOK NOW</button>
 
 </div>
-
 </div>
-
 
 <div class="slide">
 
@@ -674,11 +523,10 @@ font-size:14px;
 <div class="heroOverlay">
 
 <h1>The Lost Galaxy</h1>
-
 <p>An interstellar adventure across unknown planets.</p>
 
 <div class="heroMeta">
-<span><i class="fa fa-star"></i> Stackly CINIMAS</span>
+<span><i class="fa fa-star"></i> Stackly Cinema</span>
 <span><i class="fa fa-clock"></i> 55 min</span>
 <span><i class="fa fa-star"></i> 9.2 / 10</span>
 </div>
@@ -686,9 +534,7 @@ font-size:14px;
 <button class="heroBtn">BOOK NOW</button>
 
 </div>
-
 </div>
-
 
 <div class="slide">
 
@@ -697,7 +543,6 @@ font-size:14px;
 <div class="heroOverlay">
 
 <h1>Midnight Chase</h1>
-
 <p>A high speed crime thriller through neon city streets.</p>
 
 <div class="heroMeta">
@@ -709,26 +554,23 @@ font-size:14px;
 <button class="heroBtn">BOOK NOW</button>
 
 </div>
-
 </div>
 
 </section>
 
-
 <script>
 
-let slides = document.querySelectorAll(".slide");
-let index = 0;
+/* HERO SLIDER */
+
+let slides=document.querySelectorAll(".slide");
+let index=0;
 
 function changeSlide(){
 
 slides[index].classList.remove("active");
 
 index++;
-
-if(index >= slides.length){
-index = 0;
-}
+if(index>=slides.length){index=0;}
 
 slides[index].classList.add("active");
 
@@ -736,7 +578,30 @@ slides[index].classList.add("active");
 
 setInterval(changeSlide,5000);
 
+/* MOBILE MENU */
+
+function openMenu(){
+document.getElementById("mobileMenu").classList.add("active");
+}
+
+function closeMenu(){
+document.getElementById("mobileMenu").classList.remove("active");
+}
+
+function toggleMobileDropdown(){
+document.getElementById("mobileDrop").classList.toggle("active");
+}
+
+function toggleDropdown(el){
+if(window.innerWidth<=900){
+el.nextElementSibling.classList.toggle("active");
+}
+}
+
 </script>
+
+</body>
+</html>
 
 <section class="about-section">
 
