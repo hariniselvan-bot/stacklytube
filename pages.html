@@ -652,7 +652,80 @@ padding:80px 60px;
 color:white;
 text-align:center;
 }
+@media(max-width:768px){
 
+/* HEADER */
+
+header{
+padding:15px 20px;
+}
+
+.logo img{
+height:45px;
+}
+
+/* CTA SECTION */
+
+.stackly-movie-cta{
+height:420px;
+padding:20px;
+}
+
+.stackly-cta-content h1{
+font-size:38px;
+letter-spacing:1px;
+}
+
+.stackly-cta-content p{
+font-size:14px;
+}
+
+.stackly-cta-buttons{
+flex-direction:column;
+gap:15px;
+}
+
+.stackly-watch-btn,
+.stackly-buy-btn{
+width:100%;
+text-align:center;
+}
+
+/* DASHBOARD GRID */
+
+.dashboard{
+padding:60px 20px;
+}
+
+.dash-title{
+font-size:32px;
+margin-bottom:40px;
+}
+
+.dash-grid{
+grid-template-columns:1fr;
+gap:25px;
+}
+
+.dash-card{
+padding:35px 15px;
+}
+
+/* GRAPH */
+
+.dash-graph{
+padding:60px 20px;
+}
+
+.graph-box{
+padding:20px;
+}
+
+#movieChart{
+height:300px;
+}
+
+}
 .graph-box{
 width:900px;
 max-width:100%;
@@ -701,3 +774,204 @@ y:{ticks:{color:"white"}}
 });
 
 </script>
+
+
+<footer class="stackly-footer">
+
+<div class="stackly-footer-container">
+
+<!-- LOGO + COMPANY -->
+<div class="stackly-footer-col">
+
+<div class="stackly-logo">
+<img src="logo.webp" alt="Stackly Logo">
+</div>
+
+<h4>Company</h4>
+
+<ul>
+<li><a href="contact.html">contact</a></li>
+<li><a href="login.html">login</a></li>
+</ul>
+
+<p class="stackly-copy">
+© 2026 STAR. All Rights Reserved.
+</p>
+
+<div class="stackly-links">
+<a href="404.html">Terms Of Use</a>
+<a href="404.html">Privacy Policy</a>
+<a href="404.html">FAQ</a>
+</div>
+
+</div>
+
+
+<!-- LANGUAGE -->
+<div class="stackly-footer-col">
+
+<h4>View Website in</h4>
+
+<ul>
+<li class="stackly-lang">
+<i class="fa-solid fa-check"></i> English
+</li>
+</ul>
+
+</div>
+
+
+<!-- HELP -->
+<div class="stackly-footer-col">
+
+<h4>Need Help?</h4>
+
+<ul>
+<li><a href="404.html">Visit Help Center</a></li>
+<li><a href="404.html">Share Feedback</a></li>
+</ul>
+
+</div>
+
+
+<!-- SOCIAL -->
+<div class="stackly-footer-col">
+
+<h4>Connect with Us</h4>
+
+<div class="stackly-social">
+
+<a href="404.html"><i class="fa-brands fa-facebook-f"></i></a>
+<a href="404.html"><i class="fa-brands fa-x-twitter"></i></a>
+
+</div>
+
+<div class="stackly-apps">
+
+<img src="play.webp">
+<img src="app.webp">
+
+</div>
+
+</div>
+
+</div>
+
+</footer>
+<style>
+    .stackly-footer{
+background:#070b14;
+padding:70px 8%;
+color:#9ca3af;
+font-family:Poppins;
+}
+
+.stackly-footer-container{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:60px;
+}
+
+/* logo */
+
+.stackly-logo img{
+width:140px;
+margin-bottom:20px;
+}
+
+/* titles */
+
+.stackly-footer-col h4{
+color:white;
+margin-bottom:20px;
+font-size:18px;
+}
+
+/* list */
+
+.stackly-footer-col ul{
+list-style:none;
+padding:0;
+}
+
+.stackly-footer-col ul li{
+margin-bottom:12px;
+}
+
+.stackly-footer-col a{
+text-decoration:none;
+color:#9ca3af;
+transition:0.3s;
+}
+
+.stackly-footer-col a:hover{
+color:white;
+}
+
+/* copyright */
+
+.stackly-copy{
+margin-top:25px;
+font-size:14px;
+}
+
+.stackly-links{
+margin-top:10px;
+}
+
+.stackly-links a{
+margin-right:15px;
+font-size:14px;
+}
+
+/* language */
+
+.stackly-lang{
+color:#9ca3af;
+}
+
+.stackly-lang i{
+color:#4ade80;
+margin-right:6px;
+}
+
+/* social */
+
+.stackly-social{
+display:flex;
+gap:20px;
+font-size:22px;
+margin-bottom:25px;
+}
+
+.stackly-social a{
+color:white;
+}
+
+/* app buttons */
+
+.stackly-apps img{
+width:140px;
+margin-right:10px;
+margin-top:10px;
+}
+
+/* responsive */
+
+@media(max-width:900px){
+
+.stackly-footer-container{
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+}
+
+@media(max-width:600px){
+
+.stackly-footer-container{
+grid-template-columns:1fr;
+}
+
+}
+</style>
